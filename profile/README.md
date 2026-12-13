@@ -1,17 +1,19 @@
-![AI Agent Gaming · 扑克牌、棋子与黑桃机器人](https://raw.githubusercontent.com/ai-agent-gaming/.github/main/profile/banner.png)
+![AI Agent Gaming · Playing cards, Go stones, and a spade-shaped robot](https://raw.githubusercontent.com/ai-agent-gaming/.github/main/profile/banner.png)
 
-# AI Agent Gaming · 棋牌智能体
+# AI Agent Gaming
 
-**拿到 17 张牌，该不该叫三分？** 叫得太保守，可能错过一手好牌。叫得太激进，输了这一局也要付出更高的代价。
+We build AI agents for card and board games. In Dou Dizhu, we study how an agent can maximize its average score without seeing the other players’ cards.
 
-我们用三人斗地主研究一个问题：看不到对手的牌，怎样才能在长期对局中拿到更高的分数？`ddz_ai` 根据自己的手牌和公开的对局记录做判断，通过 HTTP 接口给出叫分和出牌建议。
+## ddz_ai · Three-player Dou Dizhu
 
-## ddz_ai · 三人斗地主
+**You’ve been dealt 17 cards. Should you bid three points?** The highest bidder becomes the landlord. The other two players team up to beat them. A higher bid raises the stakes for everyone.
 
-| 牌桌上的问题 | 智能体如何处理 |
+Our `ddz_ai` agent uses its own hand and the public bidding and play history to recommend a bid or a play through an HTTP API.
+
+| Question | How we approach it |
 | --- | --- |
-| 该叫几分？ | 结合手牌与前面的叫分记录，比较不叫和各个合法分值的预期得分。 |
-| 现在要不要压？ | 先找出符合规则的出牌方式，再用模型挑选候选动作。还可以模拟多种可能的对手手牌，推演后续几轮。 |
-| 换个策略真的更好吗？ | 让不同策略用同一批牌局轮换座位对战，比较平均得分，减少手气和座位对结果的影响。 |
+| How much should I bid? | The agent compares the expected score for passing with the expected score for each legal bid. |
+| Should I beat the last play or pass? | A model ranks legal moves. The agent can then try several ways of distributing the unseen cards and simulate the next few turns. |
+| Is a new strategy better? | We replay the same deals with the strategies in different seats and compare average scores. This reduces the influence of luck and seat position. |
 
-[查看 ddz_ai 项目文档](https://github.com/ai-agent-gaming/ddz_ai#readme)（仅限有仓库访问权限的成员）
+[Read the ddz_ai documentation](https://github.com/ai-agent-gaming/ddz_ai#readme) · Requires access to the private repository.
